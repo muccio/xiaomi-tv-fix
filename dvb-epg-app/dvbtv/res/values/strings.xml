@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DVB TV</string>
+    <string name="epg_service_desc">Associa il tasto EPG / Guida del telecomando all\'app DVB TV (non modifica nessun altro tasto).</string>
+</resources>

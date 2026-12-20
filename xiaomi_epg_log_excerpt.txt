@@ -1,0 +1,28 @@
+12-20 12:27:43.569 I/LiveTv_TvViewCallback( 4733): onVideoUnavailable inputId>>>com.mediatek.dtv.tvinput.dvbtuner/.DvbTvInputService/HW0>>1
+12-20 12:27:45.235 E/FvpClmServiceProxy( 1870): FvpClmServiceProxy have not bound to FvpClmService
+12-20 12:27:45.542 E/mtktv.stateMachine(  559): [checkTransition:76]: [filter_4104] Invalid action call for current OPENED state
+12-20 12:27:45.573 E/SUB_HAL_DMX(  559): [_MI_DMX_ReadSectData, 712]: Error: remain section data length = 32 is not enough for a complete section length = 298!!!
+12-20 12:27:46.162 D/UcmDao  ( 1870): return value[EVENT_LINKAGE_EPG_DISABLE]
+12-20 12:27:47.585 D/ClientMngr( 1870): [handleAppNfyState] client_type: [hbbtv], status: [error app_status!!!]
+12-20 12:27:54.873 E/TM_SectionFilter( 1870): this:@b1a6f67, read Filter rawData fail the size is 0.,mFilter=com.mediatek.tv.artemis.services.pipeline.demux.MtkTvFilter@fcf8fb2
+12-20 12:28:07.083 I/TvInputMiddleware( 4733): [TvViewWrapper]setTvViewPosition, full screen, set to default lp
+12-20 12:28:07.083 I/TvInputMiddleware( 4733): [TvViewWrapper]setTvViewPosition. rect: l 0 t 0 w -1 h -1
+12-20 12:28:07.524 I/LiveTv_EpgActivity( 4733): checkCurChannelIsBarkerOrNot ret 1, if it is 1, it is barker channel
+12-20 12:28:07.548 I/LiveTv_EpgListItem( 4733): setEPGData. channelName: Italia1 HD, programCount: 3, uiIndex: 0, hasFocus: true, focusIndex: -1, onlyFocusChanged: false
+12-20 12:28:08.328 I/TvInputMiddleware( 4733): [TvViewWrapper]setTvViewPosition. inEPG: true, ifFullScreen: true, rect: l 0 t 0 r 0 b 0
+12-20 12:28:09.000 D/EventBarkerDownloaderByServiceList( 1870): IDLE -> DOWNLOADING this:com.mediatek.dtv.broadcast.middleware.facade.eventdownloadfacade.downloader.EventBarkerDownloaderByServiceList@5cb88c5
+12-20 12:28:09.025 F/        ( 9980): [MDrv_Tuner_DTV_SetTuner] TunerIdx[0] Freq=490000 KHz ucBw=8 Mhz u16Broadcast_type=2
+12-20 12:28:30.709 I/LiveTv_EpgActivity( 4733): Receive event epg_tune_to_channel with TvChannel(id=2048, packageName=com.mediatek.dtv.tvinput.dvbtuner, inputId=com.mediatek.dtv.tvinput.dvbtuner/.DvbTvInputService/HW0, type=TYPE_DVB_T, serviceType=SERVICE_TYPE_AUDIO_VIDEO, originalNetworkId=8572, transportStreamId=1, serviceId=1002, displayNumber=24, displayName=Rai Movie, description=, videoFormat=, browsable=true, searchable=true, scrambled=false, appLinkIconUri=, appLinkPosterArtUri=, appLinkText=, appLinkColor=0, appLinkIntentUri=, locked=false, internalProviderData=����, internalFlag1=1, internalFlag2=24, internalFlag3=0, internalFlag4=3, internalProviderId=service://SERVICE_LIST_TERRESTRIAL/3/24)
+12-20 12:28:30.710 I/LiveTv_EpgActivity( 4733): send MSG_EPG_CHECK_BARKER_AND_TUNE 2048
+12-20 12:28:30.715 I/LiveTv_EpgActivity( 4733): checkBarkerAndTune 2048, current_stopped is true
+12-20 12:28:30.728 D/EventBarkerDownloaderByServiceList( 1870): stop SERVICE_LIST_TERRESTRIAL/3 UNINITIALIZED this:com.mediatek.dtv.broadcast.middleware.facade.eventdownloadfacade.downloader.EventBarkerDownloaderByServiceList@49db5d0
+12-20 12:28:30.731 D/EventBarkerDownloaderByServiceList( 1870): UNINITIALIZED -> STOPPING this:com.mediatek.dtv.broadcast.middleware.facade.eventdownloadfacade.downloader.EventBarkerDownloaderByServiceList@49db5d0
+12-20 12:28:30.732 I/LiveTv_TvView( 4733): TvView.tune.inputId:com.mediatek.dtv.tvinput.dvbtuner/.DvbTvInputService/HW0,channelUri:content://android.media.tv/channel/2048
+12-20 12:28:30.735 I/LiveTv_EpgModel( 4733): getWholePage. FocusX is -1, FocusY is 4
+12-20 12:28:31.202 D/EventBarkerDownloaderByServiceList( 1870): stop SERVICE_LIST_TERRESTRIAL/3 STOPPING this:com.mediatek.dtv.broadcast.middleware.facade.eventdownloadfacade.downloader.EventBarkerDownloaderByServiceList@49db5d0
+12-20 12:28:31.202 D/EventBarkerDownloaderByServiceList( 1870): STOPPING -> STOPPING this:com.mediatek.dtv.broadcast.middleware.facade.eventdownloadfacade.downloader.EventBarkerDownloaderByServiceList@49db5d0
+12-20 12:28:31.212 D/EventBarkerDownloaderByServiceList( 1870): init SERVICE_LIST_TERRESTRIAL/3 DOWNLOADING this:com.mediatek.dtv.broadcast.middleware.facade.eventdownloadfacade.downloader.EventBarkerDownloaderByServiceList@5cb88c5
+12-20 12:28:31.212 D/EventBarkerDownloaderByServiceList( 1870): Download has already init.
+12-20 12:28:31.212 D/EventBarkerDownloaderByServiceList( 1870): DOWNLOADING -> IDLE this:com.mediatek.dtv.broadcast.middleware.facade.eventdownloadfacade.downloader.EventBarkerDownloaderByServiceList@5cb88c5
+12-20 12:28:31.212 D/EventBarkerDownloaderByServiceList( 1870): start SERVICE_LIST_TERRESTRIAL/3 IDLE this:com.mediatek.dtv.broadcast.middleware.facade.eventdownloadfacade.downloader.EventBarkerDownloaderByServiceList@5cb88c5
+12-20 12:28:31.227 D/EventBarkerDownloaderByServiceList( 1870): IDLE -> DOWNLOADING this:com.mediatek.dtv.broadcast.middleware.facade.eventdownloadfacade.downloader.EventBarkerDownloaderByServiceList@5cb88c5

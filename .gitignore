@@ -1,0 +1,16 @@
+# Private backups & logs (never commit!)
+kodi_backup/
+tv_backup/
+*.log
+
+# Build artifacts & signing keys
+**/build/
+*.apk
+*.keystore
+*.jks
+*.idsig
+
+# Temp screenshots & OS junk
+dvb-epg-app/probe/probe_screen.png
+.DS_Store
+*.tmp
