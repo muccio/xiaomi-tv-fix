@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Stream TV">
+  <meta name="theme-color" content="#0B1018">
+  <title>Stream TV</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.png" alt="" class="logo">
+      <strong>STREAM TV</strong>
+      <span class="pill">WEB</span>
+    </div>
+    <span id="statusText" class="status">Caricamento...</span>
+    <div class="actions">
+      <select id="sourceSelect" aria-label="Sorgente lista">
+        <option value="free_tv_it">Free-TV Italia</option>
+        <option value="tundrak_plus">Tundrak Plus (fix)</option>
+        <option value="iptv_org_it">iptv-org Italia</option>
+        <option value="custom">URL M3U...</option>
+      </select>
+      <button id="refreshBtn" title="Aggiorna lista">↻</button>
+      <button id="fullscreenBtn" title="Schermo intero">⛶</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="player-pane">
+      <div class="video-wrap">
+        <video id="video" playsinline webkit-playsinline controls autoplay x-webkit-airplay="allow"></video>
+        <div id="overlay" class="overlay hidden"></div>
+      </div>
+
+      <div class="now-card">
+        <div class="now-head">
+          <span id="nowBadge" class="badge">--</span>
+          <div class="now-meta">
+            <h1 id="nowName">Seleziona un canale</h1>
+            <p id="nowSub" class="muted">Free-TV Italia • HLS nativo iPadOS</p>
+          </div>
+          <div class="now-btns">
+            <button id="prevBtn" title="Canale precedente">◄</button>
+            <button id="favBtn" title="Preferito">☆</button>
+            <button id="nextBtn" title="Canale successivo">►</button>
+          </div>
+        </div>
+        <div id="epgNow" class="epg-now"></div>
+      </div>
+    </section>
+
+    <aside class="list-pane">
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Cerca canale o numero..." autocomplete="off">
+        <select id="groupSelect" aria-label="Gruppo">
+          <option value="">Tutti (TV)</option>
+          <option value="__fav__">★ Preferiti</option>
+        </select>
+      </div>
+      <div class="tabs">
+        <button id="tabChannels" class="tab active">Canali</button>
+        <button id="tabPrograms" class="tab">Programmi</button>
+      </div>
+      <ul id="channelList" class="list"></ul>
+      <ul id="programList" class="list hidden"></ul>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
