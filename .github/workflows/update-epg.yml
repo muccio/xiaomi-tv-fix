@@ -1,0 +1,41 @@
+name: Update Stream TV EPG
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-epg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (script)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+
+      - name: Generate epg.json
+        run: python3 main/scripts/update_epg.py pages/epg.json
+
+      - name: Commit & push epg.json to gh-pages
+        working-directory: pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add epg.json
+          if git diff --cached --quiet; then
+            echo "No EPG changes."
+          else
+            git commit -m "Update epg.json ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push origin gh-pages
+          fi
