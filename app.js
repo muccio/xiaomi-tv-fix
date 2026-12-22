@@ -212,7 +212,7 @@
     tabPrograms.textContent = `Programmi (${progs.length})`;
     programList.innerHTML = '';
     if (!progs.length) {
-      programList.innerHTML = '<li class="item"><div class="info"><div class="title">Nessun dato EPG</div><div class="sub">In modalità statica epgshare01 potrebbe essere bloccato dal CORS del browser.</div></div></li>';
+      programList.innerHTML = '<li class="item"><div class="info"><div class="title">Nessun dato EPG</div><div class="sub">Canale non presente nella guida XMLTV italiana.</div></div></li>';
       return;
     }
     const now = Date.now();
@@ -313,48 +313,31 @@
   }
 
   async function loadEpgBestEffort() {
-    if (typeof DecompressionStream === 'undefined') return;
     try {
-      const res = await fetch(EPG_URL);
+      const res = await fetch('./epg.json', { cache: 'no-cache' });
       if (!res.ok) return;
-      const xml = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).text();
-      const doc = new DOMParser().parseFromString(xml, 'text/xml');
-      const byKey = new Map();
+      const data = await res.json();
+      const chMap = data?.channels || {};
+      epgMap = new Map();
+      let matched = 0;
       allChannels.forEach(c => {
-        byKey.set(c.key, [...(byKey.get(c.key) || []), c]);
-        if (c.tvgId) {
-          const tk = norm(c.tvgId.replace(/\.it$/i, ''));
-          if (tk) byKey.set(tk, [...(byKey.get(tk) || []), c]);
+        const tk = c.tvgId ? norm(c.tvgId.replace(/\.it$/i, '').replace(/\./g, ' ')) : '';
+        const k = chMap[c.key] ? c.key : (tk && chMap[tk] ? tk : (chMap[c.key + 'tv'] ? c.key + 'tv' : ''));
+        if (k) {
+          c.epgId = k;
+          if (!epgMap.has(k)) {
+            epgMap.set(k, chMap[k].map(p => ({ start: p[0], stop: p[1], title: p[2], desc: p[3] || '' })));
+          }
+          matched++;
         }
       });
-      const needed = new Set();
-      doc.querySelectorAll('channel').forEach(el => {
-        const id = el.getAttribute('id') || '';
-        const dn = el.querySelector('display-name')?.textContent || id;
-        const k = norm(dn.replace(/\s+\d{2,4}$/, '')) || norm(id.replace(/\.it$/i, ''));
-        const targets = byKey.get(k);
-        if (targets) { targets.forEach(t => { if (!t.epgId) t.epgId = id; }); needed.add(id); }
-      });
-      const parseT = s => {
-        const m = (s || '').match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})\s*([+-]\d{4})?/);
-        if (!m) return 0;
-        const tz = m[7] ? `${m[7].slice(0,3)}:${m[7].slice(3)}` : 'Z';
-        return Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}${tz}`);
-      };
-      const now = Date.now(), minS = now - 3600e3, maxS = now + 48 * 3600e3;
-      epgMap = new Map();
-      doc.querySelectorAll('programme').forEach(el => {
-        const ch = el.getAttribute('channel');
-        if (!needed.has(ch)) return;
-        const start = parseT(el.getAttribute('start')), stop = parseT(el.getAttribute('stop'));
-        if (stop < minS || start > maxS || stop <= start) return;
-        const arr = epgMap.get(ch) || [];
-        arr.push({ start, stop, title: el.querySelector('title')?.textContent || '', desc: el.querySelector('desc')?.textContent || '' });
-        epgMap.set(ch, arr);
-      });
-      epgMap.forEach(arr => arr.sort((a, b) => a.start - b.start));
+      if (matched > 0) {
+        const upd = data.updated ? fmtTime(data.updated) : '';
+        const label = sourceKey === 'custom' ? 'URL custom' : (SOURCES[sourceKey]?.label || 'Free-TV Italia');
+        statusText.textContent = `${label} • ${allChannels.length} ch • EPG ${matched} (${upd})`;
+      }
       updateNowCard(); renderChannels(); renderPrograms();
-    } catch { /* CORS blocked in static mode — fail silently */ }
+    } catch { /* epg.json unavailable */ }
   }
 
   video.addEventListener('playing', hideOverlay);
